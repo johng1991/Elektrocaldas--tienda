@@ -17,12 +17,15 @@ button{cursor:pointer;border:0;border-radius:30px;font-weight:600;padding:10px 1
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 header{position:sticky;top:0;z-index:10;background:#fff;color:var(--az);border-bottom:5px solid var(--am);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 5%}
 .marca{display:flex;align-items:center;gap:10px;font:800 1.3rem Sora,sans-serif}
-.marca img{height:76px}
-@media(max-width:520px){.marca{font-size:1rem}.marca img{height:56px}}
+/* recorta el margen transparente de logo.png (1280x904) */
+.marca{width:136px;aspect-ratio:309/248;overflow:hidden;display:block;flex:none}
+.marca img{display:block;width:414.2%;max-width:none;margin:-98.7% 0 0 -128.5%}
+@media(max-width:520px){.marca{width:108px}}
 .amarillo{background:var(--am);color:var(--az)}
 .hero{background:linear-gradient(112deg,var(--am) 68%,var(--az) 68.2%);padding:56px 5%}
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:12em}
 .hero p{max-width:30em;margin-top:12px;font-size:1.15rem}
+@media(max-width:1100px){.hero{background:var(--am);border-bottom:18px solid var(--az);padding-block:36px}}
 section{padding:36px 5%}
 h2{margin-bottom:18px}
 #buscar{width:100%;max-width:420px;padding:12px 18px;border:2px solid var(--az);border-radius:30px;background:#fff}
@@ -55,7 +58,7 @@ footer p{max-width:60ch;margin-bottom:10px}
 </head>
 <body>
 <header>
-  <div class="marca"><img src="https://raw.githubusercontent.com/johng1991/Elektrocaldas--tienda/main/logo.png" alt="">Elektrocaldas</div>
+  <div class="marca"><img src="https://raw.githubusercontent.com/johng1991/Elektrocaldas--tienda/main/logo.png" alt="ElektroCaldas"></div>
   <button class="amarillo" id="abrir">🛒 Carrito (<span id="cuenta">0</span>)</button>
 </header>
 <div class="hero">
