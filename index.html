@@ -1,337 +1,145 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NNWSGBH7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elektrocaldas - Tu felicidad empieza con estilo</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f5f5f5;
-            color: #1A2A6A;
-        }
-        :root {
-            --amarillo: #FFD700;
-            --azul-oscuro: #1A2A6A;
-            --azul-claro: #2A3A8A;
-            --gris-claro: #f0f0f0;
-            --blanco: #ffffff;
-            --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        header {
-            background: linear-gradient(135deg, var(--amarillo) 50%, var(--azul-oscuro) 50%);
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            box-shadow: var(--sombra);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .logo h1 {
-            color: var(--azul-oscuro);
-            font-size: 2rem;
-            font-weight: 800;
-        }
-        .logo span { color: var(--blanco); }
-        .logo p {
-            color: var(--blanco);
-            font-size: 0.9rem;
-            font-style: italic;
-        }
-        .cart-icon {
-            background: var(--blanco);
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border: none;
-        }
-        .cart-count {
-            background: var(--azul-oscuro);
-            color: var(--blanco);
-            border-radius: 50%;
-            padding: 2px 10px;
-        }
-        .banner {
-            background: var(--azul-oscuro);
-            color: var(--blanco);
-            text-align: center;
-            padding: 40px 20px;
-            margin: 20px 5%;
-            border-radius: 20px;
-        }
-        .banner span { color: var(--amarillo); }
-        .products-section { padding: 20px 5%; }
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
-        .product-card {
-            background: var(--blanco);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: var(--sombra);
-            border-top: 5px solid var(--amarillo);
-        }
-        .product-image {
-            width: 100%;
-            height: 200px;
-            background: var(--gris-claro);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-        .product-card h3 {
-            font-size: 1.1rem;
-            min-height: 50px;
-            margin: 10px 0;
-        }
-        .price {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin: 10px 0;
-        }
-        .btn-add {
-            background: var(--amarillo);
-            color: var(--azul-oscuro);
-            border: none;
-            padding: 12px;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-        }
-        .payment-section {
-            padding: 40px 5%;
-            background: var(--blanco);
-            margin: 30px 5%;
-            border-radius: 20px;
-        }
-        .payment-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-        .payment-item {
-            background: var(--gris-claro);
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-        }
-        .about-section {
-            padding: 40px 5%;
-            background: var(--azul-oscuro);
-            color: var(--blanco);
-            margin: 30px 5%;
-            border-radius: 20px;
-        }
-        .cart-overlay {
-            position: fixed;
-            top: 0;
-            right: -450px;
-            width: 100%;
-            max-width: 420px;
-            height: 100%;
-            background: var(--blanco);
-            transition: 0.4s;
-            z-index: 2000;
-            padding: 25px;
-            overflow-y: auto;
-        }
-        .cart-overlay.open { right: 0; }
-        .btn-checkout {
-            background: var(--azul-oscuro);
-            color: var(--blanco);
-            border: none;
-            padding: 15px;
-            border-radius: 30px;
-            font-weight: bold;
-            width: 100%;
-            margin-top: 15px;
-            cursor: pointer;
-        }
-        .whatsapp-float {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            background: #25D366;
-            color: white;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            text-decoration: none;
-            z-index: 1500;
-        }
-        footer {
-            background: var(--azul-oscuro);
-            color: var(--blanco);
-            text-align: center;
-            padding: 25px;
-        }
-    </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NNWSGBH7');</script>
+<title>Elektrocaldas - Tu felicidad empieza con estilo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--am:#FFD700;--az:#1A2A6A;--fondo:#F3F5FB}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--fondo);color:var(--az);font:16px/1.5 Figtree,sans-serif}
+h1,h2,h3,.precio{font-family:Sora,sans-serif;line-height:1.2}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:30px;font-weight:600;padding:10px 18px}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--az);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 5%}
+.marca{display:flex;align-items:center;gap:10px;font:800 1.3rem Sora,sans-serif}
+.marca img{height:56px}
+.amarillo{background:var(--am);color:var(--az)}
+.hero{background:linear-gradient(112deg,var(--am) 68%,var(--az) 68.2%);padding:56px 5%}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:12em}
+.hero p{max-width:30em;margin-top:12px;font-size:1.15rem}
+section{padding:36px 5%}
+h2{margin-bottom:18px}
+#buscar{width:100%;max-width:420px;padding:12px 18px;border:2px solid var(--az);border-radius:30px;background:#fff}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+#filtros button{background:#fff;border:1px solid #c5cbe0}
+#filtros button[aria-pressed=true]{background:var(--az);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.foto{height:190px;display:grid;place-items:center;font-size:4rem;background:var(--fondo);border-radius:10px}
+.foto img{max-width:100%;max-height:190px}
+.card h3{font-size:1.05rem}
+.card p{font-size:.92rem;color:#4a5275;flex:1}
+.precio{font-size:1.45rem;font-weight:800}
+.pagos{display:flex;flex-wrap:wrap;gap:12px}
+.pago{background:#fff;border:2px solid #dde1ef;border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:600}
+.pago img{height:32px;max-width:110px;object-fit:contain}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:22px;color:var(--az)}
+dialog::backdrop{background:rgba(10,18,50,.6)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e3e6f0}
+.fila button{padding:4px 12px;background:var(--fondo)}
+fieldset{border:0;margin:16px 0}
+fieldset label{display:block;padding:6px 0}
+#enviar{width:100%;background:var(--az);color:#fff;padding:14px}
+#aviso{position:fixed;bottom:20px;left:50%;translate:-50%;background:var(--az);color:#fff;padding:10px 20px;border-radius:30px;z-index:20}
+#aviso:empty{display:none}
+.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#062b14;padding:12px 18px;border-radius:30px;font-weight:600;text-decoration:none}
+footer{background:var(--az);color:#fff;padding:32px 5% 90px}
+footer p{max-width:60ch;margin-bottom:10px}
+</style>
 </head>
 <body>
-  <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; background: linear-gradient(135deg, #FFD700 50%, #1A2A6A 50%); height: 90px;">
-    <div class="logo" style="display: flex; align-items: center; gap: 15px; height: 100%;">
-        <img src="https://raw.githubusercontent.com/johng1991/Elektrocaldas--tienda/main/logo.png" alt="Elektrocaldas" style="height: 200px; width: auto;">
-        <div>
-            <h1 style="margin: 0; font-size: 1.8rem; line-height: 1.2;">⚡ Elektro<span style="color: white;">caldas</span></h1>
-            <p style="margin: 0; font-size: 0.8rem; font-style: italic; color: white; line-height: 1.2;">"Tu felicidad empieza con estilo"</p>
-        </div>
-    </div>
-    <button class="cart-icon" onclick="toggleCart()" style="background: white; border: none; padding: 10px 20px; border-radius: 30px; font-weight: bold; cursor: pointer;">
-        🛒 Carrito <span class="cart-count" id="cartCount" style="background: #1A2A6A; color: white; border-radius: 50%; padding: 2px 10px;">0</span>
-    </button>
+<header>
+  <div class="marca"><img src="https://raw.githubusercontent.com/johng1991/Elektrocaldas--tienda/main/logo.png" alt="">Elektrocaldas</div>
+  <button class="amarillo" id="abrir">🛒 Carrito (<span id="cuenta">0</span>)</button>
 </header>
-</header>    <section class="banner">
-        <h2>Bienvenido a <span>Elektrocaldas</span></h2>
-        <p>Los mejores electrodomésticos con opciones de pago flexibles</p>
-    </section>
-    <section class="products-section">
-        <h2>🛍️ Nuestros Productos</h2>
-        <div class="products-grid" id="productsGrid"></div>
-    </section>
-    <section class="payment-section">
-        <h2>💳 Métodos de Pago</h2>
-        <div class="payment-grid">
-            <div class="payment-item"><h4>🧾 Factura de Servicios</h4><p>Paga con tu factura de Luz o gas..</p></div>
-            <div class="payment-item"><h4>📱 Addi</h4><p> Aprobación en minutos.</p></div>
-            <div class="payment-item"><h4>🏦 Sistecredito</h4><p>. Cuotas fijas.</p></div>
-            <div class="payment-item"><h4>💳 Tarjeta de Crédito</h4><p>Visa, Mastercard, American Express.</p></div>
-            <div class="payment-item"><h4>💳 Banco de Bogota</h4><p> Aprobación en minutos.</p></div>
-        </div>
-    </section>
-    <section class="about-section">
-        <h2>🌟 Sobre Elektrocaldas</h2>
-        <p>Somos una empresa familiar con más de 2 años de experiencia en electrodomésticos en Caldas. Ofrecemos productos de alta calidad con opciones de pago flexibles para mejorar tu hogar sin complicaciones.</p>
-    </section>
-    <div class="cart-overlay" id="cartOverlay">
-        <button class="close-cart" onclick="toggleCart()">✕</button>
-        <h2>🛒 Tu Carrito</h2>
-        <div id="cartItems"><p>El carrito está vacío</p></div>
-        <div class="cart-total"><span>Total:</span><span id="cartTotal">$0</span></div>
-        <button class="btn-checkout" onclick="checkout()">📲 Comprar ahora por WhatsApp</button>
-    </div>
-    <a href="https://wa.me/573133100740" target="_blank" class="whatsapp-float">💬</a>
-    <footer>
-        <p>© 2025 Elektrocaldas - Todos los derechos reservados</p>
-    </footer>
-    <script>
-        const productos = [
-            { id: 1, nombre: "Nevera Haceb No Frost 448L Titanio", precio: 3260000, descripcion: "428L netos. No Frost. 10 años garantía compresor.", emoji: "🧊" },
-            { id: 2, nombre: "Nevera Hyundai 298L No Frost Plateado", precio: 2510000, descripcion: "Dispensador de agua externo. Acabado plateado.", emoji: "❄️" },
-            { id: 3, nombre: "Nevecón MABE Side by Side 439L Black Steel", precio: 3770000, descripcion: "Display Digital. Compresor TecInverter (67% ahorro).", emoji: "🏗️" },
-            { id: 4, nombre: "Portátil Lenovo Slim", precio: 2280000, descripcion: "Ryzen 3, 16GB RAM, 512GB SSD, Pantalla 15.6\".", emoji: "💻" },
-            { id: 5, nombre: "Lavadora Mabe Carga Superior 18KG Gris", precio: 2499000, descripcion: "Motor Inverter, 9 ciclos automáticos.", emoji: "🧺" },
-            { id: 6, nombre: "Lavadora LG 18KG Negro TurboDrum", precio: 2570000, descripcion: "Smart motion, Motor Smart Inverter, Turbo Drum.", emoji: "⚡" },
-            { id: 7, nombre: "Lavadora Midea 16KG Wave Wash", precio: 2110000, descripcion: "10 años garantía motor. Dispensador con aspas.", emoji: "🌊" },
-            { id: 8, nombre: "TV CHALLENGER 32\" Smart TV Google", precio: 940000, descripcion: "HD, Google TV, WiFi.", emoji: "📺" },
-            { id: 9, nombre: "TV CHALLENGER 43\" Smart TV Google", precio: 1430000, descripcion: "Full HD, Google TV, Bluetooth, USB.", emoji: "📺" },
-            { id: 10, nombre: "iFFALCON 55\" 4K Smart TV Google", precio: 2170000, descripcion: "4K, Google TV, 2 años de garantía.", emoji: "🖥️" },
-            { id: 11, nombre: "Estufa Romero Torre Haceb 50cm Gas Natural", precio: 1020000, descripcion: "4 quemadores, encendido eléctrico.", emoji: "🔥" },
-            { id: 12, nombre: "Samsung Galaxy A17 256GB", precio: 1095000, descripcion: "8GB RAM, 256GB, Super AMOLED, 50MP, 5000mAh.", emoji: "📱" }
-        ];
-        let cart = [];
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = '';
-            productos.forEach(p => {
-                const card = document.createElement('div');
-                card.className = 'product-card';
-                card.innerHTML = `
-                    <div class="product-image">${p.emoji}</div>
-                    <h3>${p.nombre}</h3>
-                    <div class="price">$${p.precio.toLocaleString()} <span>COP</span></div>
-                    <div class="description">${p.descripcion}</div>
-                    <button class="btn-add" onclick="addToCart(${p.id})">🛒 Agregar al carrito</button>
-                `;
-                grid.appendChild(card);
-            });
-        }
-        function addToCart(id) {
-            const product = productos.find(p => p.id === id);
-            const existing = cart.find(item => item.id === id);
-            if (existing) existing.cantidad++;
-            else cart.push({ ...product, cantidad: 1 });
-            updateCartUI();
-        }
-        function removeFromCart(id) {
-            const index = cart.findIndex(item => item.id === id);
-            if (index !== -1) {
-                if (cart[index].cantidad > 1) cart[index].cantidad--;
-                else cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-        function getTotal() {
-            return cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
-        }
-        function getTotalItems() {
-            return cart.reduce((sum, item) => sum + item.cantidad, 0);
-        }
-        function updateCartUI() {
-            document.getElementById('cartCount').textContent = getTotalItems();
-            const container = document.getElementById('cartItems');
-            if (cart.length === 0) {
-                container.innerHTML = '<p>El carrito está vacío</p>';
-            } else {
-                container.innerHTML = cart.map(item => `
-                    <div class="cart-item">
-                        <div class="cart-item-info">
-                            <h4>${item.emoji} ${item.nombre}</h4>
-                            <p>$${item.precio.toLocaleString()} x ${item.cantidad}</p>
-                        </div>
-                        <div class="cart-item-actions">
-                            <button onclick="removeFromCart(${item.id})">−</button>
-                            <span>${item.cantidad}</span>
-                            <button onclick="addToCart(${item.id})">+</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            document.getElementById('cartTotal').textContent = '$' + getTotal().toLocaleString();
-        }
-        function toggleCart() {
-            document.getElementById('cartOverlay').classList.toggle('open');
-        }
-        function checkout() {
-            if (cart.length === 0) {
-                alert('🛒 El carrito está vacío');
-                return;
-            }
-            const mensaje = cart.map(item =>
-                `- ${item.emoji} ${item.nombre}: $${item.precio.toLocaleString()} x ${item.cantidad} = $${(item.precio * item.cantidad).toLocaleString()}`
-            ).join('%0A');
-            const total = getTotal();
-            const url = `https://wa.me/573133100740?text=¡Hola%20Elektrocaldas!%20Quiero%20comprar:%0A%0A${mensaje}%0A%0A📦%20*Total:%20$${total.toLocaleString()}*%0A%0A💳%20Deseo%20pagar%20con:%0A- Factura de servicios%0A- Addi%0A- Sistecredito%0A- Tarjeta de crédito`;
-            toggleCart();
-            window.open(url, '_blank');
-        }
-        renderProducts();
-        updateCartUI();
-    </script>
+<div class="hero">
+  <h1>Tu felicidad empieza con estilo</h1>
+  <p>Electrodomésticos en Caldas, con opciones de pago flexibles.</p>
+</div>
+<main>
+<section>
+  <h2>Nuestros productos</h2>
+  <input id="buscar" type="search" placeholder="Buscar producto o marca" aria-label="Buscar producto o marca">
+  <div id="filtros"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section>
+  <h2>Medios de pago</h2>
+  <div class="pagos" id="pagos"></div>
+</section>
+</main>
+<dialog id="carrito">
+  <div class="fila"><h2 style="margin:0">Tu carrito</h2><button id="cerrar" aria-label="Cerrar carrito">✕</button></div>
+  <div id="items"></div>
+  <p class="precio" style="margin-top:14px">Total: <span id="total"></span></p>
+  <fieldset id="opciones"><legend><b>¿Cómo quieres pagar?</b></legend></fieldset>
+  <button id="enviar">Enviar pedido por WhatsApp</button>
+</dialog>
+<div id="aviso" role="status"></div>
+<a class="wa" href="https://wa.me/573133100740" target="_blank" rel="noopener">Escríbenos</a>
+<footer>
+  <p>Somos una empresa familiar con más de 2 años de experiencia en electrodomésticos en Caldas. Ofrecemos productos de calidad para mejorar tu hogar sin complicaciones.</p>
+  <p>© 2026 Elektrocaldas. Todos los derechos reservados.</p>
+</footer>
+<script>
+// Para usar una foto, agrega a un producto: foto:"fotos/nevera.jpg"
+const P=[
+["Neveras","🧊","Nevera Haceb No Frost 448L Titanio",3260000,"428L netos. No Frost. 10 años de garantía en compresor."],
+["Neveras","❄️","Nevera Hyundai 298L No Frost Plateado",2510000,"Dispensador de agua externo. Acabado plateado."],
+["Neveras","🧊","Nevecón Mabe Side by Side 439L Black Steel",3770000,"Display digital. Compresor TecInverter (67% de ahorro)."],
+["Tecnología","💻","Portátil Lenovo Slim",2280000,"Ryzen 3, 16GB RAM, 512GB SSD, pantalla 15.6\"."],
+["Lavadoras","🧺","Lavadora Mabe carga superior 18KG Gris",2499000,"Motor Inverter, 9 ciclos automáticos."],
+["Lavadoras","🧺","Lavadora LG 18KG Negro TurboDrum",2570000,"Smart Motion, motor Smart Inverter, TurboDrum."],
+["Lavadoras","🌊","Lavadora Midea 16KG Wave Wash",2110000,"10 años de garantía en motor. Dispensador con aspas."],
+["Televisores","📺","TV Challenger 32\" Smart TV Google",940000,"HD, Google TV, WiFi."],
+["Televisores","📺","TV Challenger 43\" Smart TV Google",1430000,"Full HD, Google TV, Bluetooth, USB."],
+["Televisores","📺","iFFALCON 55\" 4K Smart TV Google",2170000,"4K, Google TV, 2 años de garantía."],
+["Cocina","🔥","Estufa Romero torre Haceb 50cm gas natural",1020000,"4 quemadores, encendido eléctrico."],
+["Tecnología","📱","Samsung Galaxy A17 256GB",1095000,"8GB RAM, 256GB, Super AMOLED, 50MP, 5000mAh."]
+].map(([cat,emoji,nombre,precio,desc],i)=>({id:i+1,cat,emoji,nombre,precio,desc}));
+// Guarda los logos oficiales en la carpeta "logos" con estos nombres
+const PAGOS=[["Factura de luz o gas",["factura"]],["Addi",["addi"]],["Sistecrédito",["sistecredito"]],["Tarjeta de crédito",["visa","mastercard","amex"]],["Banco de Bogotá",["bancobogota"]]];
+const $=id=>document.getElementById(id), cop=n=>'$'+n.toLocaleString('es-CO');
+let cart={},cat="Todos",t;
+try{cart=JSON.parse(localStorage.getItem('carrito'))||{}}catch(e){}
+function productos(){
+  const q=$('buscar').value.toLowerCase();
+  const l=P.filter(p=>(cat=="Todos"||p.cat==cat)&&p.nombre.toLowerCase().includes(q));
+  $('grid').innerHTML=l.map(p=>`<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:p.emoji}</div><h3>${p.nombre}</h3><p>${p.desc}</p><div class="precio">${cop(p.precio)}</div><button class="amarillo" data-mas="${p.id}">Agregar al carrito</button></article>`).join('')||'<p>No encontramos ese producto. Prueba con otra palabra o escríbenos por WhatsApp.</p>';
+}
+function pintar(){
+  const l=P.filter(p=>cart[p.id]);
+  $('cuenta').textContent=l.reduce((s,p)=>s+cart[p.id],0);
+  $('total').textContent=cop(l.reduce((s,p)=>s+p.precio*cart[p.id],0));
+  $('items').innerHTML=l.map(p=>`<div class="fila"><div><b>${p.nombre}</b><br>${cop(p.precio)}</div><div style="white-space:nowrap"><button data-menos="${p.id}" aria-label="Quitar uno">−</button> ${cart[p.id]} <button data-mas="${p.id}" aria-label="Agregar uno">+</button></div></div>`).join('')||'<p>Tu carrito está vacío. Agrega un producto para hacer el pedido.</p>';
+  $('enviar').hidden=$('opciones').hidden=!l.length;
+  try{localStorage.setItem('carrito',JSON.stringify(cart))}catch(e){}
+}
+function aviso(m){$('aviso').textContent=m;clearTimeout(t);t=setTimeout(()=>$('aviso').textContent='',2000)}
+$('filtros').innerHTML=["Todos",...new Set(P.map(p=>p.cat))].map(c=>`<button data-cat="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');
+$('pagos').innerHTML=PAGOS.map(([n,ls])=>`<div class="pago">${ls.map(f=>`<img src="logos/${f}.png" alt="" onerror="this.remove()">`).join('')}${n}</div>`).join('');
+$('opciones').innerHTML+=PAGOS.map(([n],i)=>`<label><input type="radio" name="pago" value="${n}" ${i?'':'checked'}> ${n}</label>`).join('');
+document.addEventListener('click',e=>{
+  const d=e.target.dataset;
+  if(d.mas){cart[d.mas]=(cart[d.mas]||0)+1;pintar();if(!$('carrito').open)aviso('Producto agregado al carrito')}
+  if(d.menos){if(!--cart[d.menos])delete cart[d.menos];pintar()}
+  if(d.cat){cat=d.cat;[...$('filtros').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat==cat));productos()}
+});
+$('buscar').oninput=productos;
+$('abrir').onclick=()=>$('carrito').showModal();
+$('cerrar').onclick=()=>$('carrito').close();
+$('enviar').onclick=()=>{
+  const l=P.filter(p=>cart[p.id]);
+  const pago=document.querySelector('[name=pago]:checked').value;
+  const m=`¡Hola, Elektrocaldas! Quiero comprar:\n\n${l.map(p=>`- ${p.nombre}: ${cart[p.id]} x ${cop(p.precio)}`).join('\n')}\n\n*Total: ${$('total').textContent}*\nMedio de pago: ${pago}`;
+  window.open('https://wa.me/573133100740?text='+encodeURIComponent(m),'_blank');
+};
+productos();pintar();
+</script>
 </body>
 </html>
