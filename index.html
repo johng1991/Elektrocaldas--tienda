@@ -6,6 +6,11 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NNWSGBH7');</script>
 <title>Elektrocaldas - Tu felicidad empieza con estilo</title>
+<meta name="description" content="Electrodomésticos y tecnología en La Dorada, Caldas, con opciones de pago flexibles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elektrocaldas - Tu felicidad empieza con estilo">
+<meta property="og:description" content="Electrodomésticos y tecnología en La Dorada, Caldas, con opciones de pago flexibles.">
+<meta property="og:image" content="https://raw.githubusercontent.com/johng1991/Elektrocaldas--tienda/main/compartir.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--am:#FFD700;--az:#1A2A6A;--fondo:#F3F5FB}
@@ -32,6 +37,8 @@ header{position:sticky;top:0;z-index:10;background:#fff;color:var(--az);border-b
 .credito h2{margin:10px 0 6px}
 .credito p{max-width:60ch}
 .credito a{display:inline-block;margin-top:14px;background:var(--az);color:#fff;padding:12px 20px;border-radius:30px;font-weight:600;text-decoration:none}
+.preguntar{text-align:center;padding:9px;border:2px solid var(--az);border-radius:30px;font-weight:600;color:var(--az);text-decoration:none}
+footer a{color:var(--am);font-weight:600}
 section{padding:36px 5%}
 h2{margin-bottom:18px}
 #buscar{width:100%;max-width:420px;padding:12px 18px;border:2px solid var(--az);border-radius:30px;background:#fff}
@@ -103,6 +110,11 @@ footer p{max-width:60ch;margin-bottom:10px}
 <footer>
   <p>Somos una empresa familiar con más de 2 años de experiencia en electrodomésticos en Caldas. Ofrecemos productos de calidad para mejorar tu hogar sin complicaciones.</p>
   <p>Visítanos en la Cll 12 2-69, La Dorada, Caldas, a media cuadra de la Clínica Vita.</p>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=Calle+12+%232-69%2C+La+Dorada%2C+Caldas" target="_blank" rel="noopener">📍 Cómo llegar</a></p>
+  <p><b>Horario de atención</b><br>
+  Lunes a viernes: 9:00 a. m. a 12:30 p. m. y 2:00 p. m. a 6:00 p. m.<br>
+  Sábados: 9:00 a. m. a 2:00 p. m., jornada continua<br>
+  Domingos y festivos: cerrado</p>
   <p>© 2026 Elektrocaldas. Todos los derechos reservados.</p>
 </footer>
 <script>
@@ -129,7 +141,7 @@ try{cart=JSON.parse(localStorage.getItem('carrito'))||{}}catch(e){}
 function productos(){
   const q=$('buscar').value.toLowerCase();
   const l=P.filter(p=>(cat=="Todos"||p.cat==cat)&&p.nombre.toLowerCase().includes(q));
-  $('grid').innerHTML=l.map(p=>`<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:p.emoji}</div><h3>${p.nombre}</h3><p>${p.desc}</p><div class="precio">${cop(p.precio)}</div><button class="amarillo" data-mas="${p.id}">Agregar al carrito</button></article>`).join('')||'<p>No encontramos ese producto. Prueba con otra palabra o escríbenos por WhatsApp.</p>';
+  $('grid').innerHTML=l.map(p=>`<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:p.emoji}</div><h3>${p.nombre}</h3><p>${p.desc}</p><div class="precio">${cop(p.precio)}</div><button class="amarillo" data-mas="${p.id}">Agregar al carrito</button><a class="preguntar" href="https://wa.me/573133100740?text=${encodeURIComponent('Hola, tengo una pregunta sobre: '+p.nombre)}" target="_blank" rel="noopener">Preguntar</a></article>`).join('')||'<p>No encontramos ese producto. Prueba con otra palabra o escríbenos por WhatsApp.</p>';
 }
 function pintar(){
   const l=P.filter(p=>cart[p.id]);
