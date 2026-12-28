@@ -38,7 +38,7 @@ h2{margin-bottom:18px}
 .precio{font-size:1.45rem;font-weight:800}
 .pagos{display:flex;flex-wrap:wrap;gap:12px}
 .pago{background:#fff;border:2px solid #dde1ef;border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:600}
-.pago img{height:32px;max-width:110px;object-fit:contain}
+.pago img{height:40px;max-width:120px;object-fit:contain}
 dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:22px;color:var(--az)}
 dialog::backdrop{background:rgba(10,18,50,.6)}
 .fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e3e6f0}
@@ -60,7 +60,7 @@ footer p{max-width:60ch;margin-bottom:10px}
 </header>
 <div class="hero">
   <h1>Tu felicidad empieza con estilo</h1>
-  <p>Electrodomésticos, tecnologia y muebles para el hogar con opciones de pago flexibles.</p>
+  <p>Electrodomésticos, tecnología y muebles para el hogar, con opciones de pago flexibles.</p>
 </div>
 <main>
 <section>
@@ -85,7 +85,7 @@ footer p{max-width:60ch;margin-bottom:10px}
 <a class="wa" href="https://wa.me/573133100740" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
 <footer>
   <p>Somos una empresa familiar con más de 2 años de experiencia en electrodomésticos en Caldas. Ofrecemos productos de calidad para mejorar tu hogar sin complicaciones.</p>
-  <p>Visítanos Cll 12 2-69 La Dorada, Caldas a media cuadra de la Clinica Vita.</p>
+  <p>Visítanos en la Cll 12 2-69, La Dorada, Caldas, a media cuadra de la Clínica Vita.</p>
   <p>© 2026 Elektrocaldas. Todos los derechos reservados.</p>
 </footer>
 <script>
@@ -104,8 +104,8 @@ const P=[
 ["Cocina","🔥","Estufa Romero torre Haceb 50cm gas natural",1020000,"4 quemadores, encendido eléctrico."],
 ["Tecnología","📱","Samsung Galaxy A17 256GB",1095000,"8GB RAM, 256GB, Super AMOLED, 50MP, 5000mAh."]
 ].map(([cat,emoji,nombre,precio,desc],i)=>({id:i+1,cat,emoji,nombre,precio,desc}));
-// Guarda los logos oficiales en la carpeta "logos" con estos nombres
-const PAGOS=[["Factura de luz o gas",["factura"]],["Addi",["addi"]],["Sistecrédito",["sistecredito"]],["Tarjeta de crédito",["visa","mastercard","amex"]],["Banco de Bogotá",["bancobogota"]]];
+// Los nombres deben coincidir exactamente con los archivos de la carpeta "logos"
+const PAGOS=[["Factura de luz o gas",["somos.png.png","gas.png.png"]],["Addi",["addi.png.png"]],["Sistecrédito",["siste.png.png"]],["Sumas Pay",["sumas.jpg.jpg"]],["Tarjeta de crédito",[]],["Banco de Bogotá",["bogota.png.png"]]];
 const $=id=>document.getElementById(id), cop=n=>'$'+n.toLocaleString('es-CO');
 let cart={},cat="Todos",t;
 try{cart=JSON.parse(localStorage.getItem('carrito'))||{}}catch(e){}
@@ -124,7 +124,7 @@ function pintar(){
 }
 function aviso(m){$('aviso').textContent=m;clearTimeout(t);t=setTimeout(()=>$('aviso').textContent='',2000)}
 $('filtros').innerHTML=["Todos",...new Set(P.map(p=>p.cat))].map(c=>`<button data-cat="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');
-$('pagos').innerHTML=PAGOS.map(([n,ls])=>`<div class="pago">${ls.map(f=>`<img src="logos/${f}.png" alt="" onerror="this.remove()">`).join('')}${n}</div>`).join('');
+$('pagos').innerHTML=PAGOS.map(([n,ls])=>`<div class="pago">${ls.map(f=>`<img src="logos/${f}" alt="" onerror="this.remove()">`).join('')}${n}</div>`).join('');
 $('opciones').innerHTML+=PAGOS.map(([n],i)=>`<label><input type="radio" name="pago" value="${n}" ${i?'':'checked'}> ${n}</label>`).join('');
 document.addEventListener('click',e=>{
   const d=e.target.dataset;
