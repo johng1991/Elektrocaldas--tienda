@@ -92,21 +92,21 @@ footer p{max-width:60ch;margin-bottom:10px}
   <p>© 2026 Elektrocaldas. Todos los derechos reservados.</p>
 </footer>
 <script>
-// Para usar una foto, agrega a un producto: foto:"fotos/nevera.jpg"
+// Para usar una foto, agrega su ruta como último dato del producto
 const P=[
-["Neveras","🧊","Nevera Haceb No Frost 448L Titanio",3260000,"428L netos. No Frost. 10 años de garantía en compresor."],
-["Neveras","❄️","Nevera Hyundai 298L No Frost Plateado",2510000,"Dispensador de agua externo. Acabado plateado."],
-["Neveras","🧊","Nevecón Electrolux 423L Brutos Side by Side No Frost Inverter Negro",3770000,"Display digital. Compresor TecInverter (67% de ahorro)."],
+["Neveras","🧊","Nevera Haceb No Frost 448L Titanio",3260000,"428L netos. No Frost. 10 años de garantía en compresor.","fotos%20productos/nevera-haceb448.jpeg"],
+["Neveras","❄️","Nevera Hyundai 298L No Frost Plateado",2510000,"Dispensador de agua externo. Acabado plateado.","fotos%20productos/nevera-hyundai298.webp"],
+["Neveras","🧊","Nevecón Electrolux 423L Brutos Side by Side No Frost Inverter Negro",3770000,"Display digital. Compresor TecInverter (67% de ahorro).","fotos%20productos/nevecon-electrolux423.webp"],
 ["Tecnología","💻","Portátil Lenovo Slim",2280000,"Ryzen 3, 16GB RAM, 512GB SSD, pantalla 15.6\"."],
-["Lavadoras","🧺","Lavadora Haceb 12.5Kg carga superior digital Gris",2499000,"10 años de garantia en el motor, 5 años en la tarjeta, Programa de prelavado."],
-["Lavadoras","🧺","Lavadora LG 13KG TurboDrum",2570000,"Sensor de carga LoadSense, motor Smart Inverter, TurboDrum, Puerta con cerrado suave."],
-["Lavadoras","🌊","Lavadora Electrolux Carga Superior 19kg",2110000,"10 años de garantía en motor. 5 años en panel, lavado diferido."],
+["Lavadoras","🧺","Lavadora Haceb 12.5Kg carga superior digital Gris",2499000,"10 años de garantía en el motor, 5 años en la tarjeta, Programa de prelavado.","fotos%20productos/lavadora-haceb12.5kg.webp"],
+["Lavadoras","🧺","Lavadora LG 13KG TurboDrum",2570000,"Sensor de carga LoadSense, motor Smart Inverter, TurboDrum, Puerta con cerrado suave.","fotos%20productos/lavadora-lg13kg.avif"],
+["Lavadoras","🌊","Lavadora Electrolux Carga Superior 19kg",2110000,"10 años de garantía en motor. 5 años en panel, lavado diferido.","fotos%20productos/lavadora-elektrolux19kg.webp"],
 ["Televisores","📺","TV Challenger 32\" Smart TV Google",940000,"HD, Google TV, WiFi."],
 ["Televisores","📺","TV Challenger 43\" Smart TV Google",1430000,"Full HD, Google TV, Bluetooth, USB."],
 ["Televisores","📺","iFFALCON 55\" 4K Smart TV Google",2170000,"4K, Google TV, 2 años de garantía."],
 ["Cocina","🔥","Estufa Romero torre Haceb 50cm gas natural",1020000,"4 quemadores, encendido eléctrico."],
 ["Tecnología","📱","Samsung Galaxy A17 256GB",1095000,"8GB RAM, 256GB, Super AMOLED, 50MP, 5000mAh."]
-].map(([cat,emoji,nombre,precio,desc],i)=>({id:i+1,cat,emoji,nombre,precio,desc}));
+].map(([cat,emoji,nombre,precio,desc,foto],i)=>({id:i+1,cat,emoji,nombre,precio,desc,foto}));
 // Los nombres deben coincidir exactamente con los archivos de la carpeta "logos"
 const PAGOS=[["Factura de luz o gas",["somos.png.png","gas.png.png"]],["Addi",["addi.png.png"]],["Sistecrédito",["siste.png.png"]],["Sumas Pay",["sumas.jpg.jpg"]],["Tarjeta de crédito",[]],["Banco de Bogotá",["bogota.png.png"]]];
 const $=id=>document.getElementById(id), cop=n=>'$'+n.toLocaleString('es-CO');
